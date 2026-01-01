@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>About Namma Gadag</title>
+
+    <!-- SEO -->
+    <meta name="description"
+          content="About Namma Gadag – a digital initiative to preserve and promote Gadag district tourism and culture.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GLOBAL STYLES -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PAGE-SPECIFIC STYLES -->
+    <style>
+        /* ================= HERO ================= */
+        .hero {
+          position: relative;
+          padding: 110px 20px 90px;
+          text-align: center;
+          background:
+            linear-gradient(135deg,
+              rgba(135,206,235,.94),
+              rgba(186,230,253,.94)),
+            url("images/app/hero-bg.jpg") center/cover no-repeat;
+        }
+
+        .hero::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: rgba(255,255,255,.35);
+        }
+
+        .hero-content {
+          position: relative;
+          max-width: 960px;
+          margin: auto;
+          animation: fadeUp .9s ease-out;
+        }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(22px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+          font-size: clamp(2rem, 4vw, 3rem);
+          font-weight: 900;
+          line-height: 1.25;
+        }
+
+        .hero h1 span {
+          color: #c9a227;
+        }
+
+        .hero p {
+          margin-top: 14px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #444;
+          max-width: 760px;
+          margin-inline: auto;
+        }
+
+        /* ================= CONTENT CARDS ================= */
+        .about-grid {
+          max-width: 1100px;
+          margin: 60px auto;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 26px;
+        }
+
+        .about-card {
+          background: #fff;
+          border-radius: 14px;
+          padding: 26px;
+          box-shadow: 0 6px 18px rgba(0,0,0,.08);
+        }
+
+        .about-card h2 {
+          color: #0d6efd;
+          margin-bottom: 12px;
+          font-size: 1.4rem;
+        }
+
+        .about-card p,
+        .about-card li {
+          font-size: 1.05rem;
+          color: #555;
+          line-height: 1.65;
+        }
+
+        .about-card ul {
+          padding-left: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= LANGUAGE SWITCH ================= -->
+<div class="lang-switch">
+    <button onclick="setLanguage('en')">EN</button>
+    <button onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+    <nav class="top-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="places.html">📍 Places</a>
+        <a href="gallery.html">🖼️ Gallery</a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" target="_blank">
+            📲 Download App
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" target="_blank">
+            ⭐ Rate App
+        </a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-key="heroTitle"></h1>
+        <p data-key="heroTagline"></p>
+    </div>
+</section>
+
+<!-- ================= BACK BUTTON ================= -->
+<div class="container" style="margin-top:20px;">
+    <button class="btn" onclick="history.back()">← Back</button>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<section class="about-grid">
+
+    <div class="about-card">
+        <h2 data-key="purposeTitle"></h2>
+        <p data-key="purposeText"></p>
+    </div>
+
+    <div class="about-card">
+        <h2 data-key="whyTitle"></h2>
+        <p data-key="whyText"></p>
+    </div>
+
+    <div class="about-card">
+        <h2 data-key="visionTitle"></h2>
+        <ul>
+            <li data-key="v1"></li>
+            <li data-key="v2"></li>
+            <li data-key="v3"></li>
+            <li data-key="v4"></li>
+            <li data-key="v5"></li>
+        </ul>
+    </div>
+
+    <div class="about-card">
+        <h2 data-key="creatorTitle"></h2>
+        <p data-key="creatorText"></p>
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    Created By Manjunath Kalakappa Hosamani
+</footer>
+
+<!-- ================= LANGUAGE SCRIPT ================= -->
+<script>
+    const defaultLang =
+      localStorage.getItem("lang") ||
+      (navigator.language.startsWith("kn") ? "kn" : "en");
+
+    const translations = {
+      en: {
+        heroTitle: "About <span>Namma Gadag</span>",
+        heroTagline: "A digital journey to preserve and promote the heritage of Gadag",
+
+        purposeTitle: "🌍 Purpose of Namma Gadag",
+        purposeText:
+          "Namma Gadag is a digital initiative created to promote the cultural heritage, historical temples, tourist attractions, and local identity of Gadag district.",
+
+        whyTitle: "🏛️ Why Gadag is Special",
+        whyText:
+          "Gadag is renowned for Chalukyan architecture, ancient temples, forts, literature, lakes, and vibrant North Karnataka traditions.",
+
+        visionTitle: "📱 Vision of the App",
+        v1: "🗺️ Digitally promote Gadag tourism",
+        v2: "🎧 Audio guides in Kannada & English",
+        v3: "📍 Easy Google Maps navigation",
+        v4: "📸 Photo galleries for every place",
+        v5: "🌐 Technology for cultural preservation",
+
+        creatorTitle: "👨‍💻 Creator",
+        creatorText:
+          "Designed and developed by Manjunath Kalakappa Hosamani."
+      },
+      kn: {
+        heroTitle: "<span>ನಮ್ಮ ಗದಗ</span> ಕುರಿತು",
+        heroTagline: "ಗದಗ ಜಿಲ್ಲೆಯ ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿಯನ್ನು ಉತ್ತೇಜಿಸುವ ಡಿಜಿಟಲ್ ಪ್ರಯತ್ನ",
+
+        purposeTitle: "🌍 ನಮ್ಮ ಗದಗ ಉದ್ದೇಶ",
+        purposeText:
+          "ನಮ್ಮ ಗದಗವು ಗದಗ ಜಿಲ್ಲೆಯ ಸಂಸ್ಕೃತಿ, ಐತಿಹಾಸಿಕ ದೇವಾಲಯಗಳು ಮತ್ತು ಪ್ರವಾಸಿ ಸ್ಥಳಗಳನ್ನು ಉತ್ತೇಜಿಸುವ ಡಿಜಿಟಲ್ ಯೋಜನೆಯಾಗಿದೆ.",
+
+        whyTitle: "🏛️ ಗದಗದ ವಿಶೇಷತೆ",
+        whyText:
+          "ಗದಗ ಚಾಲುಕ್ಯ ಶಿಲ್ಪಕಲೆ ಮತ್ತು ಶ್ರೀಮಂತ ಸಂಸ್ಕೃತಿಗೆ ಪ್ರಸಿದ್ಧವಾಗಿದೆ.",
+
+        visionTitle: "📱 ಆ್ಯಪ್‌ನ ದೃಷ್ಟಿ",
+        v1: "🗺️ ಗದಗ ಪ್ರವಾಸೋದ್ಯಮದ ಡಿಜಿಟಲ್ ಪ್ರಚಾರ",
+        v2: "🎧 ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಆಡಿಯೊ ಮಾರ್ಗದರ್ಶನ",
+        v3: "📍 ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ನಾವಿಗೇಶನ್",
+        v4: "📸 ಪ್ರತಿಯೊಂದು ಸ್ಥಳಕ್ಕೂ ಫೋಟೋ ಗ್ಯಾಲರಿ",
+        v5: "🌐 ಸಂಸ್ಕೃತಿಗಾಗಿ ತಂತ್ರಜ್ಞಾನ ಬಳಕೆ",
+
+        creatorTitle: "👨‍💻 ರಚಯಿತೃ",
+        creatorText:
+          "ಮಂಜುನಾಥ ಕಲಕಪ್ಪ ಹೊಸಮನಿ ಅವರಿಂದ ಅಭಿವೃದ್ಧಿಪಡಿಸಲಾಗಿದೆ."
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem("lang", lang);
+      applyLanguage(lang);
+    }
+
+    function applyLanguage(lang) {
+      document.querySelectorAll("[data-key]").forEach(el => {
+        el.innerHTML = translations[lang][el.dataset.key];
+      });
+    }
+
+    applyLanguage(defaultLang);
+</script>
+
+</body>
+</html>

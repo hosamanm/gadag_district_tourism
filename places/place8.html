@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Salumarada Timmakka Park – Namma Gadag</title>
+
+    <!-- SEO -->
+    <meta name="description"
+          content="Explore Salumarada Timmakka Park in Gadag with images, audio narration, map and video.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- PAGE STYLES -->
+    <style>
+        .hero {
+          position: relative;
+          padding: 110px 20px 90px;
+          text-align: center;
+          background:
+            linear-gradient(135deg,
+              rgba(135,206,235,.94),
+              rgba(186,230,253,.94)),
+            url("../images/places/place8-1.jpg") center / cover no-repeat;
+        }
+
+        .hero::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: rgba(255,255,255,.35);
+        }
+
+        .hero-content {
+          position: relative;
+          max-width: 960px;
+          margin: auto;
+          animation: fadeUp .9s ease-out;
+        }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(22px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+          font-size: clamp(2rem, 4vw, 3rem);
+          font-weight: 900;
+        }
+
+        .hero h1 span { color: #c9a227; }
+
+        .hero p {
+          margin-top: 14px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #333;
+        }
+
+        .place-gallery {
+          max-width: 1100px;
+          margin: 50px auto;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+          gap: 16px;
+        }
+
+        .place-gallery img {
+          width: 100%;
+          height: 160px;
+          object-fit: cover;
+          border-radius: 14px;
+          box-shadow: 0 6px 18px rgba(0,0,0,.12);
+          transition: transform .3s ease;
+        }
+
+        .place-gallery img:hover {
+          transform: scale(1.04);
+        }
+
+        .action-center {
+          text-align: center;
+          margin-top: 26px;
+        }
+
+        .audio-btn.playing {
+          box-shadow: 0 0 18px rgba(201,162,39,.6);
+          transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= LANGUAGE SWITCH ================= -->
+<div class="lang-switch">
+    <button onclick="setLanguage('en')">EN</button>
+    <button onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+    <nav class="top-nav">
+        <a href="../index.html">🏠 Home</a>
+        <a href="../about.html">ℹ️ About</a>
+        <a href="../places.html">📍 Places</a>
+        <a href="../gallery.html">🖼️ Gallery</a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" target="_blank">
+            📲 Download App
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" target="_blank">
+            ⭐ Rate App
+        </a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-key="title"></h1>
+        <p data-key="tagline"></p>
+    </div>
+</section>
+
+<!-- ================= BACK BUTTON ================= -->
+<div class="content" style="margin-top:20px;">
+    <button class="btn" onclick="history.back()">← Back</button>
+</div>
+
+<!-- ================= IMAGE GALLERY (6 IMAGES) ================= -->
+<div class="place-gallery">
+    <img src="../images/places/place8-1.jpg" alt="Salumarada Timmakka Park">
+    <img src="../images/places/place8-2.jpg">
+    <img src="../images/places/place8-3.jpg">
+    <img src="../images/places/place8-4.jpg">
+    <img src="../images/places/place8-5.jpg">
+    <img src="../images/places/place8-6.jpg">
+</div>
+
+<!-- ================= DESCRIPTION ================= -->
+<section class="content">
+    <p data-key="description"></p>
+</section>
+
+<!-- ================= AUDIO ================= -->
+<div class="action-center">
+    <button class="btn audio-btn" id="audioBtn" onclick="toggleAudio()">
+        ▶ Play Audio Guide
+    </button>
+    <audio id="audio"></audio>
+</div>
+
+<!-- ================= YOUTUBE ================= -->
+<div class="action-center">
+    <a class="youtube-btn"
+       href="https://youtu.be/1SDxPXWttAI"
+       target="_blank">
+        ▶ Watch on YouTube
+    </a>
+</div>
+
+<!-- ================= MAP ================= -->
+<div class="action-center">
+    <a class="map-btn"
+       href="https://www.google.com/maps?q=Salumarada+Timmakka+Park+Gadag"
+       target="_blank">
+        📍 Open in Google Maps
+    </a>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    Created By Manjunath Kalakappa Hosamani
+</footer>
+
+<!-- ================= LANGUAGE + AUDIO SCRIPT ================= -->
+<script>
+    let currentLang =
+      localStorage.getItem("lang") ||
+      (navigator.language.startsWith("kn") ? "kn" : "en");
+
+    const translations = {
+      en: {
+        title: "<span>Salumarada</span> Timmakka Park",
+        tagline: "A green tribute to environmental conservation",
+        description:
+          "Salumarada Timmakka Park is a beautifully developed green space dedicated to the legendary environmentalist Salumarada Thimmakka. The park offers landscaped gardens, walking tracks, children's play areas, and peaceful seating zones, making it ideal for family outings, relaxation, and fitness activities. It stands as a symbol of environmental awareness and community well-being in Gadag."
+      },
+      kn: {
+        title: "<span>ಸಾಲುಮರದ</span> ತಿಮ್ಮಕ್ಕ ಉದ್ಯಾನವನ",
+        tagline: "ಪರಿಸರ ಸಂರಕ್ಷಣೆಗೆ ಸಮರ್ಪಿತ ಹಸಿರು ಗೌರವ",
+        description:
+          "ಸಾಲುಮರದ ತಿಮ್ಮಕ್ಕ ಉದ್ಯಾನವನವು ಪ್ರಸಿದ್ಧ ಪರಿಸರ ಹೋರಾಟಗಾರ್ತಿ ಸಾಲುಮರದ ತಿಮ್ಮಕ್ಕ ಅವರಿಗೆ ಸಮರ್ಪಿತವಾಗಿ ನಿರ್ಮಿಸಲಾದ ಸುಂದರ ಹಸಿರು ಉದ್ಯಾನವಾಗಿದೆ. ಇಲ್ಲಿನ ತೋಟಗಳು, ನಡೆಪಥಗಳು, ಮಕ್ಕಳ ಆಟದ ಮೈದಾನಗಳು ಮತ್ತು ವಿಶ್ರಾಂತಿ ಪ್ರದೇಶಗಳು ಕುಟುಂಬ ಸಮೇತ ಸಮಯ ಕಳೆಯಲು ಮತ್ತು ಆರೋಗ್ಯಕರ ಚಟುವಟಿಕೆಗಳಿಗೆ ಅನುಕೂಲವಾಗಿವೆ. ಇದು ಗದಗ ನಗರದಲ್ಲಿ ಪರಿಸರ ಜಾಗೃತಿಯ ಸಂಕೇತವಾಗಿದೆ."
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem("lang", lang);
+      currentLang = lang;
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      document.querySelectorAll("[data-key]").forEach(el => {
+        el.innerHTML = translations[currentLang][el.dataset.key];
+      });
+    }
+
+    const audio = document.getElementById("audio");
+    const audioBtn = document.getElementById("audioBtn");
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.src = `../audio/place8-${currentLang}.mp3`;
+        audio.play();
+        audioBtn.textContent = "⏸ Pause Audio";
+        audioBtn.classList.add("playing");
+      } else {
+        audio.pause();
+        resetAudio();
+      }
+    }
+
+    function resetAudio() {
+      audioBtn.textContent = "▶ Play Audio Guide";
+      audioBtn.classList.remove("playing");
+    }
+
+    audio.onended = resetAudio;
+
+    applyLanguage();
+</script>
+
+</body>
+</html>

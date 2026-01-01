@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Brahma Jinalaya – Namma Gadag</title>
+
+    <!-- SEO -->
+    <meta name="description"
+          content="Explore Brahma Jinalaya in Gadag with images, audio narration, map and video.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- PAGE-SPECIFIC STYLES -->
+    <style>
+        .hero {
+          position: relative;
+          padding: 110px 20px 90px;
+          text-align: center;
+          background:
+            linear-gradient(135deg,
+              rgba(135,206,235,.94),
+              rgba(186,230,253,.94)),
+            url("../images/places/place4-1.jpg") center / cover no-repeat;
+        }
+
+        .hero::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: rgba(255,255,255,.35);
+        }
+
+        .hero-content {
+          position: relative;
+          max-width: 960px;
+          margin: auto;
+          animation: fadeUp .9s ease-out;
+        }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(22px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+          font-size: clamp(2rem, 4vw, 3rem);
+          font-weight: 900;
+        }
+
+        .hero h1 span { color: #c9a227; }
+
+        .hero p {
+          margin-top: 14px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #333;
+        }
+
+        .place-gallery {
+          max-width: 1100px;
+          margin: 50px auto;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+          gap: 16px;
+        }
+
+        .place-gallery img {
+          width: 100%;
+          height: 160px;
+          object-fit: cover;
+          border-radius: 14px;
+          box-shadow: 0 6px 18px rgba(0,0,0,.12);
+          transition: transform .3s ease;
+        }
+
+        .place-gallery img:hover {
+          transform: scale(1.04);
+        }
+
+        .action-center {
+          text-align: center;
+          margin-top: 26px;
+        }
+
+        .audio-btn.playing {
+          box-shadow: 0 0 18px rgba(201,162,39,.6);
+          transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= LANGUAGE SWITCH ================= -->
+<div class="lang-switch">
+    <button onclick="setLanguage('en')">EN</button>
+    <button onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+    <nav class="top-nav">
+        <a href="../index.html">🏠 Home</a>
+        <a href="../about.html">ℹ️ About</a>
+        <a href="../places.html">📍 Places</a>
+        <a href="../gallery.html">🖼️ Gallery</a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" target="_blank">
+            📲 Download App
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" target="_blank">
+            ⭐ Rate App
+        </a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-key="title"></h1>
+        <p data-key="tagline"></p>
+    </div>
+</section>
+
+<!-- ================= BACK BUTTON ================= -->
+<div class="content" style="margin-top:20px;">
+    <button class="btn" onclick="history.back()">← Back</button>
+</div>
+
+<!-- ================= IMAGE GALLERY (6 IMAGES) ================= -->
+<div class="place-gallery">
+    <img src="../images/places/place4-1.jpg" alt="Brahma Jinalaya">
+    <img src="../images/places/place4-2.jpg">
+    <img src="../images/places/place4-3.jpg">
+    <img src="../images/places/place4-4.jpg">
+    <img src="../images/places/place4-5.jpg">
+    <img src="../images/places/place4-6.jpg">
+</div>
+
+<!-- ================= DESCRIPTION ================= -->
+<section class="content">
+    <p data-key="description"></p>
+</section>
+
+<!-- ================= AUDIO ================= -->
+<div class="action-center">
+    <button class="btn audio-btn" id="audioBtn" onclick="toggleAudio()">
+        ▶ Play Audio Guide
+    </button>
+    <audio id="audio"></audio>
+</div>
+
+<!-- ================= YOUTUBE ================= -->
+<div class="action-center">
+    <a class="youtube-btn"
+       href="https://youtu.be/yXMLH0e4iHc"
+       target="_blank">
+        ▶ Watch on YouTube
+    </a>
+</div>
+
+<!-- ================= MAP ================= -->
+<div class="action-center">
+    <a class="map-btn"
+       href="https://www.google.com/maps?q=Brahma+Jinalaya+Gadag"
+       target="_blank">
+        📍 Open in Google Maps
+    </a>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    Created By Manjunath Kalakappa Hosamani
+</footer>
+
+<!-- ================= LANGUAGE + AUDIO ================= -->
+<script>
+    let currentLang =
+      localStorage.getItem("lang") ||
+      (navigator.language.startsWith("kn") ? "kn" : "en");
+
+    const translations = {
+      en: {
+        title: "<span>Brahma</span> Jinalaya",
+        tagline: "A serene Jain monument of architectural purity",
+        description:
+          "Brahma Jinalaya is an ancient Jain temple known for its elegant stone pillars, symmetrical layout, and refined carvings that reflect Jain artistic traditions. The calm and peaceful atmosphere makes it ideal for meditation and quiet reflection. As an important archaeological monument, it highlights the historical presence and cultural influence of the Jain community in the Gadag region."
+      },
+      kn: {
+        title: "<span>ಬ್ರಹ್ಮ</span> ಜಿನಾಲಯ",
+        tagline: "ಶಾಂತ ಜೈನ ಶಿಲ್ಪಕಲೆಯ ವಿಶಿಷ್ಟ ಸ್ಮಾರಕ",
+        description:
+          "ಬ್ರಹ್ಮ ಜಿನಾಲಯವು ಸೊಗಸಾದ ಕಲ್ಲಿನ ಕಂಬಗಳು, ಸಮತೋಲನದ ವಿನ್ಯಾಸ ಮತ್ತು ಜೈನ ಶಿಲ್ಪಕಲೆಯನ್ನು ಪ್ರತಿಬಿಂಬಿಸುವ ನಿಖರ ಕೆತ್ತನೆಗಳಿಂದ ಪ್ರಸಿದ್ಧವಾಗಿದೆ. ಇದರ ಶಾಂತ ವಾತಾವರಣವು ಧ್ಯಾನ ಮತ್ತು ಆತ್ಮಪರಿಶೀಲನೆಗೆ ಅನುಕೂಲವಾಗಿದ್ದು, ಗದಗ ಪ್ರದೇಶದಲ್ಲಿ ಜೈನ ಸಮುದಾಯದ ಐತಿಹಾಸಿಕ ಪ್ರಭಾವವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ತೋರಿಸುತ್ತದೆ."
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem("lang", lang);
+      currentLang = lang;
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      document.querySelectorAll("[data-key]").forEach(el => {
+        el.innerHTML = translations[currentLang][el.dataset.key];
+      });
+    }
+
+    const audio = document.getElementById("audio");
+    const audioBtn = document.getElementById("audioBtn");
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.src = `../audio/place4-${currentLang}.mp3`;
+        audio.play();
+        audioBtn.textContent = "⏸ Pause Audio";
+        audioBtn.classList.add("playing");
+      } else {
+        audio.pause();
+        resetAudio();
+      }
+    }
+
+    function resetAudio() {
+      audioBtn.textContent = "▶ Play Audio Guide";
+      audioBtn.classList.remove("playing");
+    }
+
+    audio.onended = resetAudio;
+
+    applyLanguage();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery – Namma Gadag</title>
+
+    <!-- SEO -->
+    <meta name="description"
+          content="Photo and video gallery of Gadag district – temples, heritage sites, tourism places and Namma Gadag app screenshots.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GLOBAL STYLES -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PAGE-SPECIFIC STYLES -->
+    <style>
+        /* ================= HERO ================= */
+        .hero {
+          position: relative;
+          padding: 110px 20px 90px;
+          text-align: center;
+          background:
+            linear-gradient(135deg,
+              rgba(135,206,235,.94),
+              rgba(186,230,253,.94)),
+            url("images/app/hero-bg.jpg") center/cover no-repeat;
+        }
+
+        .hero::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: rgba(255,255,255,.35);
+        }
+
+        .hero-content {
+          position: relative;
+          max-width: 960px;
+          margin: auto;
+          animation: fadeUp .9s ease-out;
+        }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(22px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+          font-size: clamp(2rem, 4vw, 3rem);
+          font-weight: 900;
+          line-height: 1.25;
+        }
+
+        .hero h1 span {
+          color: #c9a227;
+        }
+
+        .hero p {
+          margin-top: 14px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #444;
+          max-width: 760px;
+          margin-inline: auto;
+        }
+
+        .section-title {
+          text-align: center;
+          font-size: 1.7rem;
+          font-weight: 800;
+          color: #0d6efd;
+          margin-bottom: 22px;
+        }
+
+        .video-grid {
+          max-width: 1100px;
+          margin: auto;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+          gap: 20px;
+        }
+
+        .video-grid iframe {
+          width: 100%;
+          height: 220px;
+          border-radius: 14px;
+          border: none;
+          box-shadow: 0 6px 18px rgba(0,0,0,.12);
+        }
+
+        .rate-app {
+          text-align: center;
+          margin: 50px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= LANGUAGE SWITCH ================= -->
+<div class="lang-switch">
+    <button onclick="setLanguage('en')">EN</button>
+    <button onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+    <nav class="top-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="places.html">📍 Places</a>
+        <a href="gallery.html">🖼️ Gallery</a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID"
+           target="_blank">
+            📲 Download App
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID"
+           target="_blank">
+            ⭐ Rate App
+        </a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-key="heroTitle"></h1>
+        <p data-key="heroTagline"></p>
+    </div>
+</section>
+
+<!-- ================= BACK BUTTON ================= -->
+<div class="container" style="margin-top:20px;">
+    <button class="btn" onclick="history.back()">← Back</button>
+</div>
+
+<!-- ================= APP SCREENSHOTS ================= -->
+<section class="gallery">
+    <h2 class="section-title" data-key="appShotsTitle"></h2>
+
+    <div class="gallery-grid">
+        <img src="images/app/app1.jpg" alt="App Screenshot">
+        <img src="images/app/app2.jpg" alt="App Screenshot">
+        <img src="images/app/app3.jpg" alt="App Screenshot">
+        <img src="images/app/app4.jpg" alt="App Screenshot">
+    </div>
+</section>
+
+<!-- ================= PLACES GALLERY ================= -->
+<section class="gallery">
+    <h2 class="section-title" data-key="placesGalleryTitle"></h2>
+
+    <div class="gallery-grid">
+        <img src="images/places/place1-1.jpg">
+        <img src="images/places/place2-1.jpg">
+        <img src="images/places/place3-1.jpg">
+        <img src="images/places/place4-1.jpg">
+        <img src="images/places/place5-1.jpg">
+        <img src="images/places/place6-1.jpg">
+    </div>
+</section>
+
+<!-- ================= VIDEOS ================= -->
+<section>
+    <h2 class="section-title" data-key="videoTitle"></h2>
+
+    <div class="action-center">
+        <a class="video-grid"
+           href="https://youtu.be/LDORdSNqpjY"
+           target="_blank">
+            ▶ Watch on YouTube
+        </a>
+    </div>
+
+    <div class="action-center">
+        <a class="video-grid"
+           href="https://youtu.be/roC-UbLU6qA"
+           target="_blank">
+            ▶ Watch on YouTube
+        </a>
+    </div>
+</section>
+
+<!-- ================= RATE APP ================= -->
+<div class="rate-app">
+    <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID"
+       target="_blank"
+       class="btn">
+        ⭐ Rate Namma Gadag App
+    </a>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    Created By Manjunath Kalakappa Hosamani
+</footer>
+
+<!-- ================= LANGUAGE SCRIPT ================= -->
+<script>
+    const defaultLang =
+      localStorage.getItem("lang") ||
+      (navigator.language.startsWith("kn") ? "kn" : "en");
+
+    const translations = {
+      en: {
+        heroTitle: "Explore the <span>Beauty of Gadag</span>",
+        heroTagline:
+          "Photos, videos, and moments from temples, heritage & tourism places",
+
+        appShotsTitle: "📱 App Screenshots",
+        placesGalleryTitle: "🏛️ Places Gallery",
+        videoTitle: "▶️ Videos"
+      },
+      kn: {
+        heroTitle: "<span>ಗದಗದ ಸೌಂದರ್ಯವನ್ನು</span> ಅನ್ವೇಷಿಸಿ",
+        heroTagline:
+          "ದೇವಾಲಯಗಳು, ಪರಂಪರೆ ಮತ್ತು ಪ್ರವಾಸಿ ಸ್ಥಳಗಳ ಫೋಟೋ ಮತ್ತು ವೀಡಿಯೋಗಳು",
+
+        appShotsTitle: "📱 ಆ್ಯಪ್ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು",
+        placesGalleryTitle: "🏛️ ಪ್ರವಾಸಿ ಸ್ಥಳಗಳ ಗ್ಯಾಲರಿ",
+        videoTitle: "▶️ ವೀಡಿಯೋಗಳು"
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem("lang", lang);
+      applyLanguage(lang);
+    }
+
+    function applyLanguage(lang) {
+      document.querySelectorAll("[data-key]").forEach(el => {
+        el.innerHTML = translations[lang][el.dataset.key];
+      });
+    }
+
+    applyLanguage(defaultLang);
+</script>
+
+</body>
+</html>
